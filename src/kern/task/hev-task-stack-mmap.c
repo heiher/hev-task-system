@@ -7,20 +7,16 @@
  ============================================================================
  */
 
+#include <stdint.h>
+
 #include <hev-memory-allocator.h>
 
+#include "sys/hev-sys-private.h"
 #include "lib/misc/hev-compiler.h"
 
 #include "hev-task-stack.h"
 
 #if CONFIG_STACK_BACKEND == STACK_MMAP
-
-#include <unistd.h>
-#include <sys/mman.h>
-
-#ifndef MAP_STACK
-#define MAP_STACK (0)
-#endif
 
 struct _HevTaskStack
 {
@@ -32,10 +28,7 @@ HevTaskStack *
 hev_task_stack_new (int size)
 {
     HevTaskStack *self;
-    static int page_size;
-
-    if (!page_size)
-        page_size = getpagesize ();
+    int page_size = hev_sys_page_size ();
 
     size = ALIGN_UP (size, page_size);
 #ifdef ENABLE_STACK_OVERFLOW_DETECTION
@@ -46,16 +39,15 @@ hev_task_stack_new (int size)
     if (!self)
         return NULL;
 
-    self->stack = mmap (NULL, size, PROT_READ | PROT_WRITE,
-                        MAP_PRIVATE | MAP_ANON | MAP_STACK, -1, 0);
-    if (self->stack == MAP_FAILED) {
+    self->stack = hev_sys_page_map (size);
+    if (!self->stack) {
         hev_free (self);
         return NULL;
     }
 
 #ifdef ENABLE_STACK_OVERFLOW_DETECTION
-    if (mprotect (self->stack, page_size, PROT_NONE) < 0) {
-        munmap (self->stack, size);
+    if (hev_sys_page_guard (self->stack, page_size) < 0) {
+        hev_sys_page_unmap (self->stack, size);
         hev_free (self);
         return NULL;
     }
@@ -69,7 +61,7 @@ hev_task_stack_new (int size)
 void
 hev_task_stack_destroy (HevTaskStack *self)
 {
-    munmap (self->stack, self->size);
+    hev_sys_page_unmap (self->stack, self->size);
     hev_free (self);
 }
 
@@ -79,7 +71,7 @@ hev_task_stack_release (HevTaskStack *self, void *sp)
     uintptr_t start = (uintptr_t)self->stack;
 
 #ifdef ENABLE_STACK_OVERFLOW_DETECTION
-    start += getpagesize ();
+    start += hev_sys_page_size ();
 #endif
     hev_task_stack_discard (start, sp);
 }
@@ -93,7 +85,7 @@ hev_task_stack_get_base (HevTaskStack *self)
 void *
 hev_task_stack_get_bottom (HevTaskStack *self)
 {
-    return self->stack + self->size;
+    return (char *)self->stack + self->size;
 }
 
 #endif /* CONFIG_STACK_BACKEND == STACK_MMAP */

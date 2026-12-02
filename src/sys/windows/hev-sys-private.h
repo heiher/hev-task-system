@@ -44,6 +44,7 @@
 #include "hev-sys-thread.h"
 #include "hev-sys-mutex.h"
 #include "hev-sys-time.h"
+#include "hev-sys-page.h"
 #include "hev-sys-task-stack.h"
 #include "hev-sys-task-execute.h"
 

@@ -18,6 +18,7 @@
 
 #include <hev-sys.h>
 
+#include "hev-sys-page.h"
 #include "hev-sys-task-stack.h"
 #include "hev-sys-task-execute.h"
 #include "hev-sys-thread.h"
