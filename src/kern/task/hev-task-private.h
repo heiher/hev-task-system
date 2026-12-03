@@ -18,8 +18,12 @@
 #include "hev-task-stack.h"
 #include "lib/list/hev-list.h"
 #include "lib/rbtree/hev-rbtree.h"
+#include "lib/misc/hev-compiler.h"
 
 #define HEV_TASK_SCHED_SLOT_TAG ((uintptr_t)1)
+#define HEV_TASK_CONTEXT_SIZE ALIGN_UP (sizeof (jmp_buf), 16)
+
+#define hev_task_get_context(task) (*(jmp_buf *)(task)->stack_bottom)
 
 struct _HevTask
 {
@@ -37,8 +41,6 @@ struct _HevTask
     uint8_t priority;
     uint8_t next_priority;
     uint8_t state;
-
-    jmp_buf context;
 
     HevListNode list_node;
 };

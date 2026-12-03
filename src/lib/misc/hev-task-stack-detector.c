@@ -56,7 +56,7 @@ signal_handler (int signo, siginfo_t *si, void *unused)
         const void *stack_base, *stack_bottom;
 
         stack_base = hev_task_stack_get_base (task->stack);
-        stack_bottom = hev_task_stack_get_bottom (task->stack);
+        stack_bottom = task->stack_bottom;
 
         if (stack_base <= si->si_addr && si->si_addr <= stack_bottom) {
             fprintf (stderr, "========== Oops! Stack overflow! ==========\n");

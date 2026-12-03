@@ -42,6 +42,7 @@ hev_task_new (int stack_size)
     }
 
     self->stack_bottom = hev_task_stack_get_bottom (self->stack);
+    self->stack_bottom = (char *)self->stack_bottom - HEV_TASK_CONTEXT_SIZE;
 
     hev_list_add_tail (&hev_task_system_get_context ()->all_tasks,
                        &self->list_node);
