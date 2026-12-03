@@ -14,13 +14,6 @@
 extern "C" {
 #endif
 
-/*
- * Stack space hev_sys_page_discard uses below its caller's frame. The
- * DiscardVirtualMemory call path writes about 4.4 KiB below its caller on
- * Windows 10 x64, so keep two pages.
- */
-#define HEV_SYS_PAGE_DISCARD_STACK_SIZE (8192)
-
 size_t hev_sys_page_size (void);
 
 /*

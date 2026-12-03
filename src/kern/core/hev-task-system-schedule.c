@@ -243,6 +243,10 @@ hev_task_system_schedule (HevTaskYieldType type)
         case HEV_TASK_SCHED_REMOVE:
             hev_task_system_remove_current_task (ctx, HEV_TASK_STOPPED);
             break;
+        case HEV_TASK_SCHED_RELEASE:
+            /* Not a yield, resume the current task at once. */
+            hev_task_stack_release (ctx->current_task->stack, ctx->release_sp);
+            goto resume;
         }
     }
 
@@ -258,6 +262,7 @@ hev_task_system_schedule (HevTaskYieldType type)
     /* update schedule time */
     hev_task_system_update_sched_time (ctx);
 
+resume:
     /* switch to task */
     hev_sys_task_stack_enter (
         &ctx->sys_task_stack, ctx->current_task->stack_bottom,
@@ -301,4 +306,39 @@ hev_task_system_kill_current_task (void)
      */
     hev_sys_task_stack_leave (&ctx->sys_task_stack);
     hev_longjmp (ctx->kernel_context, HEV_TASK_SCHED_REMOVE);
+}
+
+/*
+ * The frame of a callee lies below the caller's stack pointer, so its frame
+ * address is a bound under every slot the caller keeps live across a call.
+ */
+static __attribute__ ((noinline)) void *
+hev_task_system_get_sp (void)
+{
+    return __builtin_frame_address (0);
+}
+
+void
+hev_task_system_release_stack (void)
+{
+    HevTaskSystemContext *ctx = hev_task_system_get_context ();
+    HevTask *task = ctx->current_task;
+    void *sp = hev_task_system_get_sp ();
+
+    /* Running on another stack, e.g. in hev_task_call_jump. */
+    if (sp <= hev_task_stack_get_base (task->stack) || sp > task->stack_bottom)
+        return;
+
+    /*
+     * NOTE: in task context
+     * Nothing below sp is live once the task context is saved, so the
+     * kernel context can discard it all without a margin for the frames
+     * of the discard call itself.
+     */
+    ctx->release_sp = sp;
+    if (_setjmp (task->context))
+        return; /* resume to task context */
+
+    hev_sys_task_stack_leave (&ctx->sys_task_stack);
+    hev_longjmp (ctx->kernel_context, HEV_TASK_SCHED_RELEASE);
 }

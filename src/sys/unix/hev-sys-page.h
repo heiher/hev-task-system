@@ -21,9 +21,6 @@
 #define HEV_SYS_PAGE_MADV_DISCARD MADV_DONTNEED
 #endif
 
-/* Stack space hev_sys_page_discard uses below its caller's frame. */
-#define HEV_SYS_PAGE_DISCARD_STACK_SIZE (0)
-
 static inline size_t
 hev_sys_page_size (void)
 {
