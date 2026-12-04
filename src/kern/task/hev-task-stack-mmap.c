@@ -9,8 +9,6 @@
 
 #include <stdint.h>
 
-#include <hev-memory-allocator.h>
-
 #include "sys/hev-sys-private.h"
 #include "lib/misc/hev-compiler.h"
 
@@ -18,57 +16,44 @@
 
 #if CONFIG_STACK_BACKEND == STACK_MMAP
 
-struct _HevTaskStack
+void *
+hev_task_stack_new (HevTaskStack *self, int size)
 {
-    int size;
-    void *stack;
-};
-
-HevTaskStack *
-hev_task_stack_new (int size)
-{
-    HevTaskStack *self;
     int page_size = hev_sys_page_size ();
+    void *mem;
 
     size = ALIGN_UP (size, page_size);
 #ifdef ENABLE_STACK_OVERFLOW_DETECTION
     size += page_size;
 #endif
 
-    self = hev_malloc (sizeof (HevTaskStack));
-    if (!self)
+    mem = hev_sys_page_map (size);
+    if (!mem)
         return NULL;
-
-    self->stack = hev_sys_page_map (size);
-    if (!self->stack) {
-        hev_free (self);
-        return NULL;
-    }
 
 #ifdef ENABLE_STACK_OVERFLOW_DETECTION
-    if (hev_sys_page_guard (self->stack, page_size) < 0) {
-        hev_sys_page_unmap (self->stack, size);
-        hev_free (self);
+    if (hev_sys_page_guard (mem, page_size) < 0) {
+        hev_sys_page_unmap (mem, size);
         return NULL;
     }
 #endif
 
+    self->mem = mem;
     self->size = size;
 
-    return self;
+    return (char *)mem + size;
 }
 
 void
 hev_task_stack_destroy (HevTaskStack *self)
 {
-    hev_sys_page_unmap (self->stack, self->size);
-    hev_free (self);
+    hev_sys_page_unmap (self->mem, self->size);
 }
 
 void
 hev_task_stack_release (HevTaskStack *self, void *sp)
 {
-    uintptr_t start = (uintptr_t)self->stack;
+    uintptr_t start = (uintptr_t)self->mem;
 
 #ifdef ENABLE_STACK_OVERFLOW_DETECTION
     start += hev_sys_page_size ();
@@ -79,13 +64,7 @@ hev_task_stack_release (HevTaskStack *self, void *sp)
 void *
 hev_task_stack_get_base (HevTaskStack *self)
 {
-    return self->stack;
-}
-
-void *
-hev_task_stack_get_bottom (HevTaskStack *self)
-{
-    return (char *)self->stack + self->size;
+    return self->mem;
 }
 
 #endif /* CONFIG_STACK_BACKEND == STACK_MMAP */

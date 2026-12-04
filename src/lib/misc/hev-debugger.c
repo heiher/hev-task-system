@@ -66,7 +66,7 @@ _hev_task_system_dump_all_tasks (void)
             state = "STOPPED";
         }
 
-        stack_base = hev_task_stack_get_base (task->stack);
+        stack_base = hev_task_stack_get_base (&task->stack);
         stack_bottom = task->stack_bottom;
 
         printf ("Task: %p\n", task);

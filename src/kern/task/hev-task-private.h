@@ -21,26 +21,28 @@
 #include "lib/misc/hev-compiler.h"
 
 #define HEV_TASK_SCHED_SLOT_TAG ((uintptr_t)1)
-#define HEV_TASK_CONTEXT_SIZE ALIGN_UP (sizeof (jmp_buf), 16)
 
-#define hev_task_get_context(task) (*(jmp_buf *)(task)->stack_bottom)
+/* The task lives at the high-address end of its own stack. */
+#define HEV_TASK_HEAD_SIZE ALIGN_UP (sizeof (HevTask), 16)
 
 struct _HevTask
 {
-    void *stack_bottom;
+    void *stack_bottom; /* Must be first */
     HevTaskEntry entry;
     void *data;
 
     uint64_t sched_key;
     HevRBTreeNode sched_node;
 
-    HevTaskStack *stack;
+    HevTaskStack stack;
     HevTask *joiner;
 
     int ref_count;
     uint8_t priority;
     uint8_t next_priority;
     uint8_t state;
+
+    jmp_buf context;
 
     HevListNode list_node;
 };

@@ -221,7 +221,7 @@ hev_task_system_schedule (HevTaskYieldType type)
          * NOTE: in task context
          * save current task context
          */
-        if (_setjmp (hev_task_get_context (ctx->current_task)))
+        if (_setjmp (ctx->current_task->context))
             return; /* resume to task context */
 
         /* resume to kernel context */
@@ -245,7 +245,7 @@ hev_task_system_schedule (HevTaskYieldType type)
             break;
         case HEV_TASK_SCHED_RELEASE:
             /* Not a yield, resume the current task at once. */
-            hev_task_stack_release (ctx->current_task->stack, ctx->release_sp);
+            hev_task_stack_release (&ctx->current_task->stack, ctx->release_sp);
             goto resume;
         }
     }
@@ -266,8 +266,8 @@ resume:
     /* switch to task */
     hev_sys_task_stack_enter (
         &ctx->sys_task_stack, ctx->current_task->stack_bottom,
-        hev_task_stack_get_base (ctx->current_task->stack));
-    hev_longjmp (hev_task_get_context (ctx->current_task), 1);
+        hev_task_stack_get_base (&ctx->current_task->stack));
+    hev_longjmp (ctx->current_task->context, 1);
 }
 
 void
@@ -285,7 +285,7 @@ hev_task_system_run_new_task (HevTask *task)
     HevTaskSystemContext *ctx = hev_task_system_get_context ();
 
     hev_sys_task_execute (task, task->stack_bottom,
-                          hev_task_stack_get_base (task->stack),
+                          hev_task_stack_get_base (&task->stack),
                           hev_task_executer);
 
     if (ctx->current_task)
@@ -326,7 +326,7 @@ hev_task_system_release_stack (void)
     void *sp = hev_task_system_get_sp ();
 
     /* Running on another stack, e.g. in hev_task_call_jump. */
-    if (sp <= hev_task_stack_get_base (task->stack) || sp > task->stack_bottom)
+    if (sp <= hev_task_stack_get_base (&task->stack) || sp > task->stack_bottom)
         return;
 
     /*
@@ -336,7 +336,7 @@ hev_task_system_release_stack (void)
      * of the discard call itself.
      */
     ctx->release_sp = sp;
-    if (_setjmp (hev_task_get_context (task)))
+    if (_setjmp (task->context))
         return; /* resume to task context */
 
     hev_sys_task_stack_leave (&ctx->sys_task_stack);

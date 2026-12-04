@@ -31,18 +31,13 @@
 #define STACK_OVERFLOW_DETECTION_SIZE (0)
 #endif
 
-struct _HevTaskStack
-{
-    int size;
-};
-
 static inline void
-hev_task_stack_detection_mark (HevTaskStack *self)
+hev_task_stack_detection_mark (void *mem)
 {
 #ifdef ENABLE_STACK_OVERFLOW_DETECTION
     const unsigned int tag = STACK_OVERFLOW_DETECTION_TAG;
     const unsigned int tags = STACK_OVERFLOW_DETECTION_SIZE / sizeof (tag);
-    unsigned int *tagp = (unsigned int *)(self + 1);
+    unsigned int *tagp = mem;
     int i;
 
     for (i = 0; i < tags; i++)
@@ -51,12 +46,12 @@ hev_task_stack_detection_mark (HevTaskStack *self)
 }
 
 static inline void
-hev_task_stack_detection_check (HevTaskStack *self)
+hev_task_stack_detection_check (void *mem)
 {
 #ifdef ENABLE_STACK_OVERFLOW_DETECTION
     const unsigned int tag = STACK_OVERFLOW_DETECTION_TAG;
     const unsigned int tags = STACK_OVERFLOW_DETECTION_SIZE / sizeof (tag);
-    unsigned int *tagp = (unsigned int *)(self + 1);
+    unsigned int *tagp = mem;
     int i;
 
     for (i = 0; i < tags; i++)
@@ -64,47 +59,40 @@ hev_task_stack_detection_check (HevTaskStack *self)
 #endif
 }
 
-HevTaskStack *
-hev_task_stack_new (int size)
+void *
+hev_task_stack_new (HevTaskStack *self, int size)
 {
-    HevTaskStack *self;
+    void *mem;
 
     size += STACK_OVERFLOW_DETECTION_SIZE;
-    self = hev_malloc (sizeof (HevTaskStack) + size);
-    if (self) {
-        self->size = size;
-        hev_task_stack_detection_mark (self);
-    }
+    mem = hev_malloc (size);
+    if (!mem)
+        return NULL;
 
-    return self;
+    hev_task_stack_detection_mark (mem);
+    self->mem = mem;
+
+    return (void *)ALIGN_DOWN ((uintptr_t)mem + size, 16);
 }
 
 void
 hev_task_stack_destroy (HevTaskStack *self)
 {
-    hev_task_stack_detection_check (self);
-    hev_free (self);
+    hev_task_stack_detection_check (self->mem);
+    hev_free (self->mem);
 }
 
 void
 hev_task_stack_release (HevTaskStack *self, void *sp)
 {
-    /* Skip the overflow detection tags. */
-    uintptr_t start = (uintptr_t)(self + 1) + STACK_OVERFLOW_DETECTION_SIZE;
-
-    hev_task_stack_discard (start, sp);
+    hev_task_stack_discard ((uintptr_t)hev_task_stack_get_base (self), sp);
 }
 
 void *
 hev_task_stack_get_base (HevTaskStack *self)
 {
-    return (void *)(self + 1);
-}
-
-void *
-hev_task_stack_get_bottom (HevTaskStack *self)
-{
-    return (void *)ALIGN_DOWN ((intptr_t)self + self->size, 16);
+    /* Skip the overflow detection tags. */
+    return (char *)self->mem + STACK_OVERFLOW_DETECTION_SIZE;
 }
 
 #endif /* CONFIG_STACK_BACKEND == STACK_HEAP */

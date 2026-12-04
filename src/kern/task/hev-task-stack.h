@@ -17,11 +17,21 @@
 
 typedef struct _HevTaskStack HevTaskStack;
 
-HevTaskStack *hev_task_stack_new (int size);
+struct _HevTaskStack
+{
+    void *mem;
+#if CONFIG_STACK_BACKEND == STACK_MMAP
+    size_t size;
+#endif
+};
+
+/* Returns the stack bottom, 16-byte aligned. */
+void *hev_task_stack_new (HevTaskStack *self, int size);
+
+/* self may live in the stack. */
 void hev_task_stack_destroy (HevTaskStack *self);
 
 void *hev_task_stack_get_base (HevTaskStack *self);
-void *hev_task_stack_get_bottom (HevTaskStack *self);
 
 void hev_task_stack_release (HevTaskStack *self, void *sp);
 

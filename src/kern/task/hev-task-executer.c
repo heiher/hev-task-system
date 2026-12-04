@@ -13,7 +13,7 @@
 void
 hev_task_executer (HevTask *task)
 {
-    if (_setjmp (hev_task_get_context (task)) == 0)
+    if (_setjmp (task->context) == 0)
         return;
 
     task->entry (task->data);
