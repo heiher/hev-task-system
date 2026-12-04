@@ -59,7 +59,9 @@ main (void)
 
     task = hev_task_new (-1);
     task_peer = hev_task_new (-1);
+    hev_task_ref (task);
     hev_task_run (task, ping_entry, (void *)(intptr_t)NCALLS);
+    hev_task_ref (task_peer);
     hev_task_run (task_peer, pong_entry, (void *)(intptr_t)NCALLS);
 
     t0 = get_time ();

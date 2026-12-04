@@ -94,10 +94,12 @@ bench (const char *name, int m)
 
     if (m != MODE_SOLO) {
         waiter = hev_task_new (-1);
+        hev_task_ref (waiter);
         hev_task_run (waiter, waiter_entry, NULL);
     }
 
     compute = hev_task_new (-1);
+    hev_task_ref (compute);
     hev_task_run (compute, compute_entry, NULL);
 
     t0 = get_time ();

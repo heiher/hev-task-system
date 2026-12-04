@@ -91,9 +91,11 @@ bench_pipe_io (HevTaskIOYielder yielder, const char *name)
 
     tasks[0] = hev_task_new (-1);
     hev_task_add_fd (tasks[0], pipe_fds[0], POLLIN);
+    hev_task_ref (tasks[0]);
     hev_task_run (tasks[0], reader_entry, (void *)(intptr_t)NOPS);
     tasks[1] = hev_task_new (-1);
     hev_task_add_fd (tasks[1], pipe_fds[1], POLLOUT);
+    hev_task_ref (tasks[1]);
     hev_task_run (tasks[1], writer_entry, (void *)(intptr_t)NOPS);
 
     t0 = get_time ();
@@ -120,6 +122,7 @@ bench_fd_mod (void)
 
     task = hev_task_new (-1);
     hev_task_add_fd (task, pipe_fds[0], POLLIN);
+    hev_task_ref (task);
     hev_task_run (task, mod_entry, (void *)(intptr_t)NOPS);
 
     t0 = get_time ();

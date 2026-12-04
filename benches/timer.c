@@ -46,6 +46,7 @@ main (void)
 
     for (i = 0; i < NTASKS; i++) {
         tasks[i] = hev_task_new (-1);
+        hev_task_ref (tasks[i]);
         hev_task_run (tasks[i], sleep_entry, NULL);
     }
 

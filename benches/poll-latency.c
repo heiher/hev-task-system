@@ -106,9 +106,11 @@ main (void)
 
     waiter = hev_task_new (-1);
     hev_task_add_fd (waiter, pipe_fds[0], POLLIN);
+    hev_task_ref (waiter);
     hev_task_run (waiter, waiter_entry, NULL);
 
     spin = hev_task_new (-1);
+    hev_task_ref (spin);
     hev_task_run (spin, spin_entry, NULL);
 
     pthread_create (&tid, NULL, writer_thread, NULL);
