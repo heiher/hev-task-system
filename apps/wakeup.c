@@ -36,6 +36,7 @@ task_entry2 (void *data)
     hev_task_sleep (interval);
     printf ("task2: wakeup task1 ...\n");
     hev_task_wakeup (task1);
+    hev_task_unref (task1);
 }
 
 int
@@ -50,7 +51,7 @@ main (int argc, char *argv[])
 
     task2 = hev_task_new (-1);
     hev_task_set_priority (task2, 1);
-    hev_task_run (task2, task_entry2, task1);
+    hev_task_run (task2, task_entry2, hev_task_ref (task1));
 
     hev_task_system_run ();
 
