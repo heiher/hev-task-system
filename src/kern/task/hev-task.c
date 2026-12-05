@@ -12,6 +12,7 @@
 #include <string.h>
 
 #include <hev-task.h>
+#include <hev-memory-allocator.h>
 
 #include "lib/misc/hev-compiler.h"
 #include "kern/core/hev-task-system-private.h"
@@ -23,24 +24,25 @@
 EXPORT_SYMBOL HevTask *
 hev_task_new (int stack_size)
 {
-    HevTaskStack stack;
     HevTask *self;
-    char *bottom;
+    char *top;
 
     if (stack_size < 0)
         stack_size = HEV_TASK_STACK_SIZE;
-    else if (stack_size < HEV_TASK_HEAD_SIZE)
-        stack_size = HEV_TASK_HEAD_SIZE;
+    else if (stack_size < HEV_TASK_CONTEXT_SIZE)
+        stack_size = HEV_TASK_CONTEXT_SIZE;
 
-    bottom = hev_task_stack_new (&stack, stack_size);
-    if (!bottom)
+    self = hev_malloc0 (sizeof (HevTask));
+    if (!self)
         return NULL;
 
-    self = (HevTask *)(bottom - HEV_TASK_HEAD_SIZE);
-    memset (self, 0, sizeof (HevTask));
+    top = hev_task_stack_new (&self->stack, stack_size);
+    if (!top) {
+        hev_free (self);
+        return NULL;
+    }
 
-    self->stack_bottom = self;
-    self->stack = stack;
+    self->stack_bottom = top - HEV_TASK_CONTEXT_SIZE;
     self->ref_count = 1;
     self->next_priority = HEV_TASK_PRIORITY_DEFAULT;
 
@@ -74,6 +76,7 @@ hev_task_destroy (HevTask *self)
     hev_list_del (&hev_task_system_get_context ()->all_tasks, &self->list_node);
 
     hev_task_stack_destroy (&self->stack);
+    hev_free (self);
 }
 
 EXPORT_SYMBOL HevTask *

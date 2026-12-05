@@ -221,7 +221,7 @@ hev_task_system_schedule (HevTaskYieldType type)
          * NOTE: in task context
          * save current task context
          */
-        if (_setjmp (ctx->current_task->context))
+        if (_setjmp (hev_task_get_context (ctx->current_task)))
             return; /* resume to task context */
 
         /* resume to kernel context */
@@ -267,7 +267,7 @@ resume:
     hev_sys_task_stack_enter (
         &ctx->sys_task_stack, ctx->current_task->stack_bottom,
         hev_task_stack_get_base (&ctx->current_task->stack));
-    hev_longjmp (ctx->current_task->context, 1);
+    hev_longjmp (hev_task_get_context (ctx->current_task), 1);
 }
 
 void
@@ -336,7 +336,7 @@ hev_task_system_release_stack (void)
      * of the discard call itself.
      */
     ctx->release_sp = sp;
-    if (_setjmp (task->context))
+    if (_setjmp (hev_task_get_context (task)))
         return; /* resume to task context */
 
     hev_sys_task_stack_leave (&ctx->sys_task_stack);

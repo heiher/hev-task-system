@@ -22,8 +22,10 @@
 
 #define HEV_TASK_SCHED_SLOT_TAG ((uintptr_t)1)
 
-/* The task lives at the high-address end of its own stack. */
-#define HEV_TASK_HEAD_SIZE ALIGN_UP (sizeof (HevTask), 16)
+/* The context lives at the high-address end of the task stack. */
+#define HEV_TASK_CONTEXT_SIZE ALIGN_UP (sizeof (jmp_buf), 16)
+
+#define hev_task_get_context(task) (*(jmp_buf *)(task)->stack_bottom)
 
 struct _HevTask
 {
@@ -41,8 +43,6 @@ struct _HevTask
     uint8_t priority;
     uint8_t next_priority;
     uint8_t state;
-
-    jmp_buf context;
 
     HevListNode list_node;
 };
