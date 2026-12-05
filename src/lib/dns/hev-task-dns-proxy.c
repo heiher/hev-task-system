@@ -268,6 +268,9 @@ hev_task_dns_proxy_call (HevTaskDNSProxy *self, HevTaskDNSCall *call)
     self->call = call;
     self->sched_task = hev_task_self ();
 
+    /* The call on the stack is used by the aide thread. */
+    hev_task_keep_stack (self->sched_task);
+
     for (;;) {
         char sync = 's';
         int res = write (self->fd, &sync, sizeof (sync));

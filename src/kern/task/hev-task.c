@@ -76,6 +76,8 @@ hev_task_destroy (HevTask *self)
     hev_list_del (&hev_task_system_get_context ()->all_tasks, &self->list_node);
 
     hev_task_stack_destroy (&self->stack);
+    if (self->swap_mem)
+        hev_free (self->swap_mem);
     hev_free (self);
 }
 
@@ -204,6 +206,17 @@ hev_task_release_stack (HevTask *self)
     hev_task_system_release_stack ();
 }
 
+EXPORT_SYMBOL void
+hev_task_swap_stack (HevTask *self)
+{
+    HevTaskSystemContext *ctx = hev_task_system_get_context ();
+
+    if (self != ctx->current_task)
+        return;
+
+    self->swap_req = 1;
+}
+
 EXPORT_SYMBOL unsigned int
 hev_task_sleep (unsigned int milliseconds)
 {
@@ -225,6 +238,7 @@ hev_task_run (HevTask *self, HevTaskEntry entry, void *data)
 
     self->entry = entry;
     self->data = data;
+    self->swap_req = 0;
     self->priority = self->next_priority;
     self->sched_key = self->next_priority;
 

@@ -57,8 +57,8 @@ struct _HevTaskSystemContext
     jmp_buf kernel_context;
 
     HevSysTaskStack sys_task_stack;
-    void *release_sp;
     HevList all_tasks;
+    void *task_sp;
 };
 
 void hev_task_system_schedule (HevTaskYieldType type);

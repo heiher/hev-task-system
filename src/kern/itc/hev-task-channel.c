@@ -12,6 +12,7 @@
 #include <hev-memory-allocator.h>
 
 #include "lib/misc/hev-compiler.h"
+#include "kern/task/hev-task-private.h"
 #include "hev-task-channel-select-private.h"
 
 #include "hev-task-channel-private.h"
@@ -237,7 +238,9 @@ hev_task_channel_write (HevTaskChannel *self, const void *buffer, size_t count)
             break;
         }
 
+        /* The peer may read the buffer on the stack. */
         WRITE_ONCE (self->task, hev_task_self ());
+        hev_task_keep_stack (self->task);
         hev_task_yield (HEV_TASK_WAITIO);
         WRITE_ONCE (self->task, NULL);
     }

@@ -13,6 +13,7 @@
 #include <hev-task-mutex.h>
 
 #include "lib/misc/hev-compiler.h"
+#include "kern/task/hev-task-private.h"
 
 struct _HevTaskMutexNode
 {
@@ -39,6 +40,7 @@ hev_task_mutex_lock (HevTaskMutex *self)
         node.next = self->waiters;
         node.task = hev_task_self ();
         self->waiters = &node;
+        hev_task_keep_stack (node.task);
 
         do {
             hev_task_yield (HEV_TASK_WAITIO);

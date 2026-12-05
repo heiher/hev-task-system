@@ -26,7 +26,7 @@ task only, never the underlying thread or the other tasks.
 * Inter-task communications. (Channel)
 * Slice-based memory allocator.
 * Call on new stack.
-* Stack memory management. (Release unused stack pages)
+* Stack memory management. (Release unused stack pages, swap out idle stacks)
 * Multi-thread support.
 * Multi-platform support. (Linux/BSD/macOS/Windows)
 

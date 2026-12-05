@@ -247,6 +247,32 @@ void hev_task_yield (HevTaskYieldType type);
 void hev_task_release_stack (HevTask *self);
 
 /**
+ * hev_task_swap_stack:
+ * @self: the running #HevTask
+ *
+ * Request to swap out the stack of @self for its next wait, which is
+ * expected to be long, e.g. an idle connection waiting for I/O. The
+ * request is taken by the next yield: if that is a %HEV_TASK_WAITIO wait
+ * (hev_task_yield, hev_task_sleep, the I/O waits), the used part of the
+ * stack is copied to the heap and all of the stack pages are released, so
+ * the waiting task holds no stack page. The stack is copied back at its
+ * original address before the task resumes.
+ *
+ * While swapped out, the stack must not be accessed by anything but the
+ * task itself: the task must not wait with data on its stack that other
+ * tasks or threads read or write, e.g. a buffer passed to them. Waits in
+ * #HevTaskMutex, #HevTaskCond, hev_task_channel_write and the DNS
+ * functions keep such data on the stack, and drop the request.
+ *
+ * Does nothing if @self is not the running task. The request is dropped if
+ * the yield is not made on the task's own stack (e.g. inside
+ * hev_task_call_jump), and the stack is kept in place if out of memory.
+ *
+ * Since: 5.13
+ */
+void hev_task_swap_stack (HevTask *self);
+
+/**
  * hev_task_sleep:
  * @milliseconds: time to sleep
  *
