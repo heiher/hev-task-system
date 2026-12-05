@@ -78,7 +78,7 @@ wait_on_stack (unsigned int seed, int swap)
     swap_addr = buf;
 
     if (swap)
-        hev_task_swap_stack (hev_task_self ());
+        hev_task_swap_out_stack ();
     hev_task_yield (HEV_TASK_WAITIO);
 
     check (buf, sizeof (buf), seed);
@@ -91,7 +91,7 @@ sleep_swapped (unsigned int seed, unsigned int ms)
 
     fill (buf, sizeof (buf), seed);
 
-    hev_task_swap_stack (hev_task_self ());
+    hev_task_swap_out_stack ();
     assert (hev_task_sleep (ms) == 0);
 
     check (buf, sizeof (buf), seed);
@@ -103,7 +103,7 @@ waiter_entry (void *data)
     wait_on_stack (0x11, 1);
 
     /* A request taken by a plain yield is dropped, not kept for later. */
-    hev_task_swap_stack (hev_task_self ());
+    hev_task_swap_out_stack ();
     hev_task_yield (HEV_TASK_YIELD);
     wait_on_stack (0x22, 0);
 }
@@ -158,7 +158,7 @@ contender_entry (void *data)
     fill (buf, sizeof (buf), 0x33);
 
     /* The waiter node is on the stack, the request must be dropped. */
-    hev_task_swap_stack (hev_task_self ());
+    hev_task_swap_out_stack ();
     hev_task_mutex_lock (&mutex);
     hev_task_mutex_unlock (&mutex);
 
@@ -169,7 +169,7 @@ static void
 call_entry (HevTaskCall *call)
 {
     /* Not on the task's stack, the request must be dropped. */
-    hev_task_swap_stack (hev_task_self ());
+    hev_task_swap_out_stack ();
     hev_task_sleep (1);
 }
 
@@ -177,16 +177,10 @@ static void
 caller_entry (void *data)
 {
     volatile unsigned char buf[256];
-    HevTask *other = data;
-
-    /* Not the running task, must be a no-op. */
-    hev_task_swap_stack (other);
 
     fill (buf, sizeof (buf), 0x44);
     hev_task_call_jump (call, call_entry);
     check (buf, sizeof (buf), 0x44);
-
-    hev_task_unref (other);
 }
 
 static void
@@ -228,7 +222,7 @@ main (int argc, char *argv[])
 
     call_obj.stack_top = call_stack + CALL_STACK_SIZE;
     call = &call_obj;
-    run (caller_entry, hev_task_new (-1));
+    run (caller_entry, NULL);
 
     hev_task_system_run ();
 

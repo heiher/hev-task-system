@@ -233,24 +233,33 @@ void hev_task_wakeup (HevTask *task);
 void hev_task_yield (HevTaskYieldType type);
 
 /**
- * hev_task_release_stack:
- * @self: the running #HevTask
+ * hev_task_trim_stack:
  *
  * Release the unused stack memory below the caller's frame back to the
  * operating system. The pages are allocated again (zero-filled) when they
  * are next accessed, so nothing live may be stored below the caller's frame.
- * Does nothing if @self is not the running task, or if the caller is not
- * running on the task's own stack (e.g. inside hev_task_call_jump).
+ * Must be called from a task. Does nothing if the caller is not running on
+ * the task's own stack (e.g. inside hev_task_call_jump).
  *
- * Since: 5.11
+ * Since: 5.13
+ */
+void hev_task_trim_stack (void);
+
+/**
+ * hev_task_release_stack:
+ * @self: the running #HevTask
+ *
+ * Like hev_task_trim_stack, but does nothing if @self is not the running
+ * task.
+ *
+ * Deprecated: 5.13
  */
 void hev_task_release_stack (HevTask *self);
 
 /**
- * hev_task_swap_stack:
- * @self: the running #HevTask
+ * hev_task_swap_out_stack:
  *
- * Request to swap out the stack of @self for its next wait, which is
+ * Request to swap out the stack of the running task for its next wait, which is
  * expected to be long, e.g. an idle connection waiting for I/O. The
  * request is taken by the next yield: if that is a %HEV_TASK_WAITIO wait
  * (hev_task_yield, hev_task_sleep, the I/O waits), the used part of the
@@ -264,13 +273,13 @@ void hev_task_release_stack (HevTask *self);
  * #HevTaskMutex, #HevTaskCond, hev_task_channel_write and the DNS
  * functions keep such data on the stack, and drop the request.
  *
- * Does nothing if @self is not the running task. The request is dropped if
- * the yield is not made on the task's own stack (e.g. inside
- * hev_task_call_jump), and the stack is kept in place if out of memory.
+ * Must be called from a task. The request is dropped if the yield is not
+ * made on the task's own stack (e.g. inside hev_task_call_jump), and the
+ * stack is kept in place if out of memory.
  *
  * Since: 5.13
  */
-void hev_task_swap_stack (HevTask *self);
+void hev_task_swap_out_stack (void);
 
 /**
  * hev_task_sleep:

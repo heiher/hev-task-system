@@ -57,14 +57,14 @@ release_at (int depth)
 
     pad[0] = 0;
     touch_stack (0x5a);
-    hev_task_release_stack (hev_task_self ());
+    hev_task_trim_stack ();
 }
 
 static void
 call_entry (HevTaskCall *call)
 {
     /* Not on the task's stack, must be a no-op. */
-    hev_task_release_stack (hev_task_self ());
+    hev_task_trim_stack ();
 }
 
 static void
@@ -73,12 +73,12 @@ task_entry (void *data)
     volatile unsigned char live[64];
     int i;
 
-    /* Not the running task, must be a no-op. */
+    /* The deprecated alias: not the running task, must be a no-op. */
     hev_task_release_stack (other);
 
     for (i = 0; i < 3; i++) {
         touch_stack (0x5a);
-        hev_task_release_stack (hev_task_self ());
+        hev_task_trim_stack ();
         hev_task_yield (HEV_TASK_YIELD);
 #ifdef __linux__
         check_zero ();

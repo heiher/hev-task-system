@@ -37,7 +37,7 @@ enum
     HEV_TASK_SCHED_SWITCH = HEV_TASK_YIELD,
     HEV_TASK_SCHED_WAITIO = HEV_TASK_WAITIO,
     HEV_TASK_SCHED_REMOVE = HEV_TASK_YIELD_COUNT,
-    HEV_TASK_SCHED_RELEASE,
+    HEV_TASK_SCHED_TRIM,
 };
 
 struct _HevTaskSystemContext
@@ -65,7 +65,7 @@ void hev_task_system_schedule (HevTaskYieldType type);
 void hev_task_system_wakeup_task (HevTask *task);
 void hev_task_system_run_new_task (HevTask *task);
 void hev_task_system_kill_current_task (void);
-void hev_task_system_release_stack (void);
+void hev_task_system_trim_stack (void);
 
 void hev_task_system_wakeup_task_with_context (HevTaskSystemContext *ctx,
                                                HevTask *task);
