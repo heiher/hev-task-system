@@ -57,14 +57,14 @@ release_at (int depth)
 
     pad[0] = 0;
     touch_stack (0x5a);
-    hev_task_release_stack (hev_task_self ());
+    hev_task_trim_stack (hev_task_self ());
 }
 
 static void
 call_entry (HevTaskCall *call)
 {
     /* Not on the task's stack, must be a no-op. */
-    hev_task_release_stack (hev_task_self ());
+    hev_task_trim_stack (hev_task_self ());
 }
 
 static void
@@ -74,11 +74,11 @@ task_entry (void *data)
     int i;
 
     /* Not the running task, must be a no-op. */
-    hev_task_release_stack (other);
+    hev_task_trim_stack (other);
 
     for (i = 0; i < 3; i++) {
         touch_stack (0x5a);
-        hev_task_release_stack (hev_task_self ());
+        hev_task_trim_stack (hev_task_self ());
         hev_task_yield (HEV_TASK_YIELD);
 #ifdef __linux__
         check_zero ();

@@ -233,7 +233,7 @@ void hev_task_wakeup (HevTask *task);
 void hev_task_yield (HevTaskYieldType type);
 
 /**
- * hev_task_release_stack:
+ * hev_task_trim_stack:
  * @self: the running #HevTask
  *
  * Release the unused stack memory below the caller's frame back to the
@@ -242,12 +242,22 @@ void hev_task_yield (HevTaskYieldType type);
  * Does nothing if @self is not the running task, or if the caller is not
  * running on the task's own stack (e.g. inside hev_task_call_jump).
  *
- * Since: 5.11
+ * Since: 5.13
+ */
+void hev_task_trim_stack (HevTask *self);
+
+/**
+ * hev_task_release_stack:
+ * @self: the running #HevTask
+ *
+ * An alias of hev_task_trim_stack.
+ *
+ * Deprecated: 5.13
  */
 void hev_task_release_stack (HevTask *self);
 
 /**
- * hev_task_swap_stack:
+ * hev_task_swap_out_stack:
  * @self: the running #HevTask
  *
  * Request to swap out the stack of @self for its next wait, which is
@@ -270,7 +280,7 @@ void hev_task_release_stack (HevTask *self);
  *
  * Since: 5.13
  */
-void hev_task_swap_stack (HevTask *self);
+void hev_task_swap_out_stack (HevTask *self);
 
 /**
  * hev_task_sleep:

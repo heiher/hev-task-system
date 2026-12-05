@@ -311,7 +311,7 @@ hev_task_system_schedule (HevTaskYieldType type)
         case HEV_TASK_SCHED_REMOVE:
             hev_task_system_remove_current_task (ctx, HEV_TASK_STOPPED);
             break;
-        case HEV_TASK_SCHED_RELEASE:
+        case HEV_TASK_SCHED_TRIM:
             /* Not a yield, resume the current task at once. */
             hev_task_stack_release (&ctx->current_task->stack, ctx->task_sp);
             ctx->task_sp = NULL;
@@ -381,7 +381,7 @@ hev_task_system_kill_current_task (void)
 }
 
 void
-hev_task_system_release_stack (void)
+hev_task_system_trim_stack (void)
 {
     HevTaskSystemContext *ctx = hev_task_system_get_context ();
     HevTask *task = ctx->current_task;
@@ -401,5 +401,5 @@ hev_task_system_release_stack (void)
         return; /* resume to task context */
 
     hev_sys_task_stack_leave (&ctx->sys_task_stack);
-    hev_longjmp (ctx->kernel_context, HEV_TASK_SCHED_RELEASE);
+    hev_longjmp (ctx->kernel_context, HEV_TASK_SCHED_TRIM);
 }

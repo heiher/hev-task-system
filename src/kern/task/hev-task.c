@@ -196,18 +196,24 @@ hev_task_yield (HevTaskYieldType type)
 }
 
 EXPORT_SYMBOL void
-hev_task_release_stack (HevTask *self)
+hev_task_trim_stack (HevTask *self)
 {
     HevTaskSystemContext *ctx = hev_task_system_get_context ();
 
     if (self != ctx->current_task)
         return;
 
-    hev_task_system_release_stack ();
+    hev_task_system_trim_stack ();
 }
 
 EXPORT_SYMBOL void
-hev_task_swap_stack (HevTask *self)
+hev_task_release_stack (HevTask *self)
+{
+    hev_task_trim_stack (self);
+}
+
+EXPORT_SYMBOL void
+hev_task_swap_out_stack (HevTask *self)
 {
     HevTaskSystemContext *ctx = hev_task_system_get_context ();
 
