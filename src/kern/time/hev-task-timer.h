@@ -18,6 +18,13 @@
 #include "lib/rbtree/hev-rbtree-cached.h"
 
 typedef struct _HevTaskTimer HevTaskTimer;
+typedef struct _HevTaskTimerNode HevTaskTimerNode;
+
+struct _HevTaskTimerNode
+{
+    HevRBTreeNode base;
+    struct timespec expire;
+};
 
 HevTaskTimer *hev_task_timer_new (void *ctx);
 void hev_task_timer_destroy (HevTaskTimer *self);

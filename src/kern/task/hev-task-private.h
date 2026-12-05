@@ -16,6 +16,7 @@
 #include <hev-task.h>
 
 #include "hev-task-stack.h"
+#include "kern/time/hev-task-timer.h"
 #include "lib/list/hev-list.h"
 #include "lib/rbtree/hev-rbtree.h"
 #include "lib/misc/hev-compiler.h"
@@ -35,6 +36,7 @@ struct _HevTask
 
     uint64_t sched_key;
     HevRBTreeNode sched_node;
+    HevTaskTimerNode timer_node;
 
     HevTaskStack stack;
     HevTask *joiner;

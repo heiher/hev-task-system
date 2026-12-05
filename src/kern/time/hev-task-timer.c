@@ -24,8 +24,6 @@
 #define HEV_TASK_TIMER_CLOCK CLOCK_MONOTONIC
 #endif
 
-typedef struct _HevTaskTimerNode HevTaskTimerNode;
-
 struct _HevTaskTimer
 {
     HevRBTreeCached sort_tree;
@@ -39,14 +37,6 @@ struct _HevTaskTimer
 
     /* Next non-blocking I/O poll deadline (HEV_TASK_TIMER_CLOCK). */
     struct timespec poll_deadline;
-};
-
-struct _HevTaskTimerNode
-{
-    HevRBTreeNode base;
-
-    struct timespec expire;
-    HevTask *task;
 };
 
 static inline int
@@ -191,6 +181,7 @@ hev_task_timer_wakeup (HevTaskTimer *self, const struct timespec *curr)
 {
     HevTaskTimerNode *this;
     HevRBTreeNode *node;
+    HevTask *task;
 
     node = hev_rbtree_cached_first (&self->sort_tree);
     if (!node)
@@ -200,7 +191,8 @@ hev_task_timer_wakeup (HevTaskTimer *self, const struct timespec *curr)
     if (hev_task_timer_cmp (curr, &this->expire) < 0)
         return;
 
-    hev_task_system_wakeup_task_with_context (self->ctx, this->task);
+    task = container_of (this, HevTask, timer_node);
+    hev_task_system_wakeup_task_with_context (self->ctx, task);
 }
 
 void
@@ -256,7 +248,7 @@ unsigned int
 hev_task_timer_wait (HevTaskTimer *self, unsigned int milliseconds,
                      HevTask *task)
 {
-    HevTaskTimerNode curr_node, *node = &curr_node;
+    HevTaskTimerNode *node = &task->timer_node;
     HevRBTreeNode **new = &self->sort_tree.base.root, *parent = NULL;
     struct timespec curr;
     int leftmost = 1;
@@ -266,7 +258,6 @@ hev_task_timer_wait (HevTaskTimer *self, unsigned int milliseconds,
     self->cached_curr = node->expire;
     self->cached_curr_valid = 1;
     hev_task_timer_get_expire (&node->expire, milliseconds);
-    node->task = task;
 
     /* insert to sort tree */
     while (*new) {
@@ -298,5 +289,5 @@ hev_task_timer_wait (HevTaskTimer *self, unsigned int milliseconds,
         hev_task_timer_wakeup (self, &curr);
 
     /* get remaining milliseconds */
-    return hev_task_timer_get_time (&curr, &curr_node.expire);
+    return hev_task_timer_get_time (&curr, &node->expire);
 }
