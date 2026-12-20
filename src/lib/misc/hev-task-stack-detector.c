@@ -7,7 +7,7 @@
  ============================================================================
  */
 
-#if !defined(_WIN32)
+#if !defined(_WIN32) && defined(ENABLE_STACK_OVERFLOW_DETECTOR)
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -122,4 +122,4 @@ hev_task_stack_detector_destroy (HevTaskStackDetector *self)
     free (self);
 }
 
-#endif /* !defined(_WIN32) */
+#endif /* !defined(_WIN32) && defined(ENABLE_STACK_OVERFLOW_DETECTOR) */
