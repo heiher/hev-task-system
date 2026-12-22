@@ -2,7 +2,7 @@
  ============================================================================
  Name        : hev-task-arch-x86_64.c
  Author      : hev <git@hev.cc>
- Copyright   : Copyright (c) 2026 everyone.
+ Copyright   : Copyright (c) 2026 hev
  Description : Win64 layout validation of the x86_64 coroutine backend
  ============================================================================
  */

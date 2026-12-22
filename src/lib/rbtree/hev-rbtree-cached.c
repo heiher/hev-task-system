@@ -5,7 +5,7 @@
                David Woodhouse <dwmw2@infradead.org>
                Michel Lespinasse <walken@google.com>
                hev <git@hev.cc>
- Copyright   : Copyright (c) 2018 everyone.
+ Copyright   : Copyright (c) 2018 hev
  Description : RedBlack Tree Cached
  ============================================================================
  */

@@ -2,7 +2,7 @@
  ============================================================================
  Name        : task-ref.c
  Author      : hev <git@hev.cc>
- Copyright   : Copyright (c) 2018 everyone.
+ Copyright   : Copyright (c) 2018 - 2025 hev
  Description : Task Reference Test
  ============================================================================
  */

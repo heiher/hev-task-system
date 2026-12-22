@@ -2,7 +2,7 @@
  ============================================================================
  Name        : task-dns-fork.c
  Author      : hev <git@hev.cc>
- Copyright   : Copyright (c) 2026 everyone.
+ Copyright   : Copyright (c) 2026 hev
  Description : Task DNS Fork Test
  ============================================================================
  */

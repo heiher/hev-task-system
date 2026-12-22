@@ -2,7 +2,7 @@
  ============================================================================
  Name        : memory.c
  Author      : hev <git@hev.cc>
- Copyright   : Copyright (c) 2018 everyone.
+ Copyright   : Copyright (c) 2018 - 2021 hev
  Description : Memory Test
  ============================================================================
  */

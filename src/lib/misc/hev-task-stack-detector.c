@@ -2,7 +2,7 @@
  ============================================================================
  Name        : hev-task-stack-detector.c
  Author      : hev <git@hev.cc>
- Copyright   : Copyright (c) 2024 hev.
+ Copyright   : Copyright (c) 2024 - 2026 hev
  Description : Task Stack Overflow Detector
  ============================================================================
  */

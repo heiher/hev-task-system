@@ -2,7 +2,7 @@
  ============================================================================
  Name        : simple.c
  Author      : hev <git@hev.cc>
- Copyright   : Copyright (c) 2017 everyone.
+ Copyright   : Copyright (c) 2017 - 2018 hev
  Description :
  ============================================================================
  */

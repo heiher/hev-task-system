@@ -2,7 +2,7 @@
  ============================================================================
  Name        : channel.c
  Author      : hev <git@hev.cc>
- Copyright   : Copyright (c) 2026 everyone.
+ Copyright   : Copyright (c) 2026 hev
  Description : Channel round trip benchmark
  ============================================================================
  */

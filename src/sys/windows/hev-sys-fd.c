@@ -2,7 +2,7 @@
  ============================================================================
  Name        : hev-sys-fd.c
  Author      : hev <git@hev.cc>
- Copyright   : Copyright (c) 2026 everyone.
+ Copyright   : Copyright (c) 2026 hev
  Description : Virtual file descriptors for Winsock sockets
  ============================================================================
  */

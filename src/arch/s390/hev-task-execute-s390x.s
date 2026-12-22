@@ -2,7 +2,7 @@
  ============================================================================
  Name        : hev-task-execute-s390x.s
  Author      : hev <git@hev.cc>
- Copyright   : Copyright (c) 2024 everyone.
+ Copyright   : Copyright (c) 2024 hev
  Description :
  ============================================================================
  */

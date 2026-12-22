@@ -2,7 +2,7 @@
  ============================================================================
  Name        : hev-task-aide.h
  Author      : hev <git@hev.cc>
- Copyright   : Copyright (c) 2022 - 2026 everyone.
+ Copyright   : Copyright (c) 2022 - 2026 hev
  Description : Aide
  ============================================================================
  */

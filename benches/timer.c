@@ -2,7 +2,7 @@
  ============================================================================
  Name        : timer.c
  Author      : hev <git@hev.cc>
- Copyright   : Copyright (c) 2026 everyone.
+ Copyright   : Copyright (c) 2026 hev
  Description : Timer sleep benchmark
  ============================================================================
  */

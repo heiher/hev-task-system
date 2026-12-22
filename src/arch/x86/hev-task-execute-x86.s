@@ -2,7 +2,7 @@
  ============================================================================
  Name        : hev-task-execute-x86.s
  Author      : hev <git@hev.cc>
- Copyright   : Copyright (c) 2017 - 2018 everyone.
+ Copyright   : Copyright (c) 2017 - 2026 hev
  Description :
  ============================================================================
  */

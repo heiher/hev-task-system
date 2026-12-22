@@ -2,7 +2,7 @@
  ============================================================================
  Name        : hev-sys-thread.c
  Author      : hev <git@hev.cc>
- Copyright   : Copyright (c) 2026 everyone.
+ Copyright   : Copyright (c) 2026 hev
  Description : Threads and one-time initialization on Win32
  ============================================================================
  */

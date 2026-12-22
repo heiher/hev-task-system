@@ -2,7 +2,7 @@
  ============================================================================
  Name        : hev-sys-task-execute.c
  Author      : hev <git@hev.cc>
- Copyright   : Copyright (c) 2026 everyone.
+ Copyright   : Copyright (c) 2026 hev
  Description : Task stack range in the TEB
  ============================================================================
  */

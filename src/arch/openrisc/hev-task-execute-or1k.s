@@ -2,7 +2,7 @@
  ============================================================================
  Name        : hev-task-execute-or1k.s
  Author      : hev <git@hev.cc>
- Copyright   : Copyright (c) 2025 everyone.
+ Copyright   : Copyright (c) 2025 hev
  Description :
  ============================================================================
  */

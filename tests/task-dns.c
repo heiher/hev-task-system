@@ -2,7 +2,7 @@
  ============================================================================
  Name        : task-dns.c
  Author      : hev <git@hev.cc>
- Copyright   : Copyright (c) 2021 everyone.
+ Copyright   : Copyright (c) 2021 - 2026 hev
  Description : Task DNS Test
  ============================================================================
  */

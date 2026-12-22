@@ -2,7 +2,7 @@
  ============================================================================
  Name        : task-channel-select.c
  Author      : hev <git@hev.cc>
- Copyright   : Copyright (c) 2019 everyone.
+ Copyright   : Copyright (c) 2019 - 2021 hev
  Description : Task Channel Select Test
  ============================================================================
  */

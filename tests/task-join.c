@@ -2,7 +2,7 @@
  ============================================================================
  Name        : task-state.c
  Author      : hev <git@hev.cc>
- Copyright   : Copyright (c) 2023 everyone.
+ Copyright   : Copyright (c) 2023 - 2024 hev
  Description : Task Join Test
  ============================================================================
  */

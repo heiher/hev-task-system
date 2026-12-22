@@ -2,7 +2,7 @@
  ============================================================================
  Name        : task-join-rerun.c
  Author      : hev <git@hev.cc>
- Copyright   : Copyright (c) 2025 everyone.
+ Copyright   : Copyright (c) 2025 - 2026 hev
  Description : Task Join Rerun Test
  ============================================================================
  */

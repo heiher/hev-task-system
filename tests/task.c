@@ -2,7 +2,7 @@
  ============================================================================
  Name        : task.c
  Author      : hev <git@hev.cc>
- Copyright   : Copyright (c) 2018 everyone.
+ Copyright   : Copyright (c) 2018 hev
  Description : Task Test
  ============================================================================
  */

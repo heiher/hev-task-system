@@ -2,7 +2,7 @@
  ============================================================================
  Name        : hev-sys-errno.h
  Author      : hev <git@hev.cc>
- Copyright   : Copyright (c) 2026 everyone.
+ Copyright   : Copyright (c) 2026 hev
  Description : Winsock error to errno mapping
  ============================================================================
  */

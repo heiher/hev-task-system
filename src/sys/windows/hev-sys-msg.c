@@ -2,7 +2,7 @@
  ============================================================================
  Name        : hev-sys-msg.c
  Author      : hev <git@hev.cc>
- Copyright   : Copyright (c) 2026 everyone.
+ Copyright   : Copyright (c) 2026 hev
  Description : Message and scatter/gather I/O on top of Winsock
  ============================================================================
  */

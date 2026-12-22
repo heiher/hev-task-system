@@ -2,7 +2,7 @@
  ============================================================================
  Name        : task-channel-destroy.c
  Author      : hev <git@hev.cc>
- Copyright   : Copyright (c) 2025 everyone.
+ Copyright   : Copyright (c) 2025 - 2026 hev
  Description : Task Channel Destroy Test
  ============================================================================
  */

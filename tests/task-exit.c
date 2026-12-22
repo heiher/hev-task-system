@@ -2,7 +2,7 @@
  ============================================================================
  Name        : task-exit.c
  Author      : hev <git@hev.cc>
- Copyright   : Copyright (c) 2018 - 2026 everyone.
+ Copyright   : Copyright (c) 2018 - 2026 hev
  Description : Task Exit Test
  ============================================================================
  */

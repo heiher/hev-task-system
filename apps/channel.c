@@ -2,7 +2,7 @@
  ============================================================================
  Name        : channel.c
  Author      : hev <git@hev.cc>
- Copyright   : Copyright (c) 2019 everyone.
+ Copyright   : Copyright (c) 2019 hev
  Description :
  ============================================================================
  */

@@ -2,7 +2,7 @@
  ============================================================================
  Name        : hev-task-io-reactor-epoll.h
  Author      : hev <git@hev.cc>
- Copyright   : Copyright (c) 2018 - 2022 everyone.
+ Copyright   : Copyright (c) 2018 - 2025 hev
  Description : I/O Reactor EPoll
  ============================================================================
  */

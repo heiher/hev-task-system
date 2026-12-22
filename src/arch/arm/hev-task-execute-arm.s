@@ -2,7 +2,7 @@
  ============================================================================
  Name        : hev-task-execute-arm.s
  Author      : hev <git@hev.cc>
- Copyright   : Copyright (c) 2017 - 2021 everyone.
+ Copyright   : Copyright (c) 2017 - 2021 hev
  Description :
  ============================================================================
  */

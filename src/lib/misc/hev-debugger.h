@@ -2,7 +2,7 @@
  ============================================================================
  Name        : hev-debugger.h
  Authors     : hev <git@hev.cc>
- Copyright   : Copyright (c) 2020 everyone.
+ Copyright   : Copyright (c) 2020 hev
  Description : Debugger
  ============================================================================
  */

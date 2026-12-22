@@ -2,7 +2,7 @@
  ============================================================================
  Name        : hev-task-arch-aarch64.c
  Author      : hev <git@hev.cc>
- Copyright   : Copyright (c) 2026 everyone.
+ Copyright   : Copyright (c) 2026 hev
  Description : ARM64 layout validation of the aarch64 coroutine backend
  ============================================================================
  */

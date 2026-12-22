@@ -2,7 +2,7 @@
  ============================================================================
  Name        : hev-memory-allocator.c
  Author      : hev <git@hev.cc>
- Copyright   : Copyright (c) 2013 - 2024 everyone.
+ Copyright   : Copyright (c) 2013 - 2026 hev
  Description : Memory allocator
  ============================================================================
  */

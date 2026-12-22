@@ -2,7 +2,7 @@
  ============================================================================
  Name        : io-idle-cpu.c
  Author      : hev <git@hev.cc>
- Copyright   : Copyright (c) 2026 everyone.
+ Copyright   : Copyright (c) 2026 hev
  Description : IO Idle CPU Test, no spurious wakeups or busy loop
  ============================================================================
  */

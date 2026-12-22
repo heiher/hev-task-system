@@ -2,7 +2,7 @@
  ============================================================================
  Name        : io-openat.c
  Author      : hev <git@hev.cc>
- Copyright   : Copyright (c) 2018 everyone.
+ Copyright   : Copyright (c) 2018 - 2026 hev
  Description : IO OpenAT Test
  ============================================================================
  */
