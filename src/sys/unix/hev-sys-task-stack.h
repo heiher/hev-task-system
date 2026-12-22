@@ -1,7 +1,7 @@
 /*
  ============================================================================
  Name        : hev-sys-task-stack.h
- Author      : Heiher <r@hev.cc>
+ Author      : hev <git@hev.cc>
  Copyright   : Copyright (c) 2026 everyone.
  Description : Task stack range (no-op on POSIX)
  ============================================================================

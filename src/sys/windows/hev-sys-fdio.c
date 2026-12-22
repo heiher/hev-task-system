@@ -1,7 +1,7 @@
 /*
  ============================================================================
  Name        : hev-sys-fdio.c
- Author      : Heiher <r@hev.cc>
+ Author      : hev <git@hev.cc>
  Copyright   : Copyright (c) 2026 everyone.
  Description : Descriptor operations for sockets and CRT descriptors
  ============================================================================

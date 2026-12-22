@@ -1,7 +1,7 @@
 /*
  ============================================================================
  Name        : hev-task-aide.c
- Author      : hev <r@hev.cc>
+ Author      : hev <git@hev.cc>
  Copyright   : Copyright (c) 2022 - 2026 hev
  Description : Aide
  ============================================================================

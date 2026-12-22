@@ -1,7 +1,7 @@
 /*
  ============================================================================
  Name        : poll-yield.c
- Author      : Heiher <r@hev.cc>
+ Author      : hev <git@hev.cc>
  Copyright   : Copyright (c) 2026 everyone.
  Description : I/O poll yield benchmark
  ============================================================================

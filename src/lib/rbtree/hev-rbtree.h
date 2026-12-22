@@ -4,7 +4,7 @@
  Authors     : Andrea Arcangeli <andrea@suse.de>
                David Woodhouse <dwmw2@infradead.org>
                Michel Lespinasse <walken@google.com>
-               Heiher <r@hev.cc>
+               hev <git@hev.cc>
  Copyright   : Copyright (c) 2018 everyone.
  Description : RedBlack Tree
  ============================================================================

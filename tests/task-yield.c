@@ -1,7 +1,7 @@
 /*
  ============================================================================
  Name        : task-yield.c
- Author      : Heiher <r@hev.cc>
+ Author      : hev <git@hev.cc>
  Copyright   : Copyright (c) 2018 everyone.
  Description : Task Yield Test
  ============================================================================

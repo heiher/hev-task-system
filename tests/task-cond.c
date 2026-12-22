@@ -1,7 +1,7 @@
 /*
  ============================================================================
  Name        : task-cond.c
- Author      : Heiher <r@hev.cc>
+ Author      : hev <git@hev.cc>
  Copyright   : Copyright (c) 2019 everyone.
  Description : Task Condition Test
  ============================================================================

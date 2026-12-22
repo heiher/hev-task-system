@@ -1,7 +1,7 @@
 /*
  ============================================================================
  Name        : task-channel-destroy.c
- Author      : Heiher <r@hev.cc>
+ Author      : hev <git@hev.cc>
  Copyright   : Copyright (c) 2025 everyone.
  Description : Task Channel Destroy Test
  ============================================================================

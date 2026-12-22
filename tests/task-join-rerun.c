@@ -1,7 +1,7 @@
 /*
  ============================================================================
  Name        : task-join-rerun.c
- Author      : Heiher <r@hev.cc>
+ Author      : hev <git@hev.cc>
  Copyright   : Copyright (c) 2025 everyone.
  Description : Task Join Rerun Test
  ============================================================================

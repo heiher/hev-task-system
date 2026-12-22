@@ -1,7 +1,7 @@
 /*
  ============================================================================
  Name        : hev-sys-fd.h
- Author      : Heiher <r@hev.cc>
+ Author      : hev <git@hev.cc>
  Copyright   : Copyright (c) 2026 everyone.
  Description : Virtual file descriptors for Winsock sockets
  ============================================================================

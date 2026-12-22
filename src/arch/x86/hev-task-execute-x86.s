@@ -1,7 +1,7 @@
 /*
  ============================================================================
  Name        : hev-task-execute-x86.s
- Author      : Heiher <r@hev.cc>
+ Author      : hev <git@hev.cc>
  Copyright   : Copyright (c) 2017 - 2018 everyone.
  Description :
  ============================================================================

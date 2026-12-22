@@ -1,7 +1,7 @@
 /*
  ============================================================================
  Name        : hev-debugger.c
- Authors     : Heiher <r@hev.cc>
+ Authors     : hev <git@hev.cc>
  Copyright   : Copyright (c) 2020 everyone.
  Description : Debugger
  ============================================================================

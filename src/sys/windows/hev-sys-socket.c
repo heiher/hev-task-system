@@ -1,7 +1,7 @@
 /*
  ============================================================================
  Name        : hev-sys-socket.c
- Author      : Heiher <r@hev.cc>
+ Author      : hev <git@hev.cc>
  Copyright   : Copyright (c) 2026 everyone.
  Description : Socket management on top of Winsock
  ============================================================================

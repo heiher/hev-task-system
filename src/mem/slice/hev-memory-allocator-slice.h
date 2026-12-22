@@ -1,7 +1,7 @@
 /*
  ============================================================================
  Name        : hev-memory-allocator-slice.h
- Author      : Heiher <r@hev.cc>
+ Author      : hev <git@hev.cc>
  Copyright   : Copyright (c) 2017 everyone.
  Description : Memory allocator sliced
  ============================================================================

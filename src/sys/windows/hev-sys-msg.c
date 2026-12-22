@@ -1,7 +1,7 @@
 /*
  ============================================================================
  Name        : hev-sys-msg.c
- Author      : Heiher <r@hev.cc>
+ Author      : hev <git@hev.cc>
  Copyright   : Copyright (c) 2026 everyone.
  Description : Message and scatter/gather I/O on top of Winsock
  ============================================================================

@@ -1,7 +1,7 @@
 /*
  ============================================================================
  Name        : hev-memory-allocator-api.c
- Author      : hev <r@hev.cc>
+ Author      : hev <git@hev.cc>
  Copyright   : Copyright (c) 2018 - 2026 hev
  Description : Memory allocator APIs
  ============================================================================

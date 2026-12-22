@@ -1,7 +1,7 @@
 /*
  ============================================================================
  Name        : hev-sys.h
- Author      : hev <r@hev.cc>
+ Author      : hev <git@hev.cc>
  Copyright   : Copyright (c) 2026 hev
  Description : System headers of the public API
  ============================================================================

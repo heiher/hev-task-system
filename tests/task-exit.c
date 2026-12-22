@@ -1,7 +1,7 @@
 /*
  ============================================================================
  Name        : task-exit.c
- Author      : Heiher <r@hev.cc>
+ Author      : hev <git@hev.cc>
  Copyright   : Copyright (c) 2018 - 2026 everyone.
  Description : Task Exit Test
  ============================================================================

@@ -1,7 +1,7 @@
 /*
  ============================================================================
  Name        : task-dns-shared.c
- Author      : Heiher <r@hev.cc>
+ Author      : hev <git@hev.cc>
  Copyright   : Copyright (c) 2026 everyone.
  Description : Task DNS Shared Aide Test
  ============================================================================

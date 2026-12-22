@@ -1,7 +1,7 @@
 /*
  ============================================================================
  Name        : hev-sys-private.h
- Author      : hev <r@hev.cc>
+ Author      : hev <git@hev.cc>
  Copyright   : Copyright (c) 2026 hev
  Description : System layer of the library
  ============================================================================

@@ -1,7 +1,7 @@
 /*
  ============================================================================
  Name        : hev-sys-poll.h
- Author      : Heiher <r@hev.cc>
+ Author      : hev <git@hev.cc>
  Copyright   : Copyright (c) 2026 everyone.
  Description : Poll on virtual file descriptors
  ============================================================================

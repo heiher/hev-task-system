@@ -1,7 +1,7 @@
 /*
  ============================================================================
  Name        : hev-task-channel.h
- Author      : hev <r@hev.cc>
+ Author      : hev <git@hev.cc>
  Copyright   : Copyright (c) 2019 - 2026 hev
  Description : Channel
  ============================================================================

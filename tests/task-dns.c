@@ -1,7 +1,7 @@
 /*
  ============================================================================
  Name        : task-dns.c
- Author      : Heiher <r@hev.cc>
+ Author      : hev <git@hev.cc>
  Copyright   : Copyright (c) 2021 everyone.
  Description : Task DNS Test
  ============================================================================

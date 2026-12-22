@@ -1,7 +1,7 @@
 /*
  ============================================================================
  Name        : hev-memory-allocator.c
- Author      : Heiher <r@hev.cc>
+ Author      : hev <git@hev.cc>
  Copyright   : Copyright (c) 2013 - 2024 everyone.
  Description : Memory allocator
  ============================================================================
